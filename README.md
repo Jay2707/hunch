@@ -4,11 +4,13 @@
 
 AI tools mix up numbers, names and dates, and sound sure about all of it. Paste what the AI wrote, add the document it came from, and Hunch ties every sentence to its line in the source. You see which sentences hold, which ones say something else, and which ones the source never mentions.
 
+**[Try it live](https://jay2707.github.io/hunch/)**. Press **See it on an example**.
+
 ![A cover letter checked against a CV](docs/check.jpg)
 
 It runs entirely in the browser. No account, no API key, no server, and your files never leave your device.
 
-## Try it
+## Run it yourself
 
 You need [Node](https://nodejs.org) 22 or newer. There is nothing to install.
 
@@ -32,7 +34,7 @@ Both sides take PDF, Word (.docx), web and text files, or pasted text. For each 
 
 ## Put it online
 
-It is a folder of plain files with no server code, so any static host works. With GitHub Pages: under Settings, Pages, set Source to GitHub Actions. The **Publish site** workflow then tests the site and puts it online on every push. After that, open `index.html` and put your own address in front of `docs/card.jpg`, so a shared link shows the picture.
+It is a folder of plain files with no server code, so any static host works. With GitHub Pages: under Settings, Pages, set Source to GitHub Actions. The **Publish site** workflow then tests the site and puts it online on every push. If you host your own copy, put your address in the two `og:` lines at the top of `index.html`, so a shared link shows the right picture.
 
 If your host lets you set headers, send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. The second reader is then about a third faster, because it may use several cores. It works without them too.
 
