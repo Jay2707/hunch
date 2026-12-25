@@ -1,0 +1,10 @@
+{
+  "name": "Hunch",
+  "short_name": "Hunch",
+  "description": "Check what an AI wrote against the document it came from.",
+  "start_url": "./#check",
+  "display": "standalone",
+  "background_color": "#eef0f2",
+  "theme_color": "#eef0f2",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hunch: check what AI wrote before you send it</title>
+<meta name="description" content="Paste what an AI wrote and add the document it came from. Hunch ties every sentence to its source and shows you the ones that don’t hold. Free, instant, and nothing leaves your device.">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#eef0f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Don’t send it on a hunch">
+<meta property="og:description" content="Paste what an AI wrote, add the document it came from, and see which sentences hold. Nothing leaves your device.">
+<meta property="og:image" content="docs/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="vendor/special-gothic-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<canvas id="rope-back" class="rope" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#top">Hunch</a>
+  <nav aria-label="Page"><a href="#catches">What it catches</a><a href="#proof">How good it is</a><a href="#private">Privacy</a></nav>
+  <a class="btn" href="#check">Check a text</a>
+</header>
+
+<main>
+<section id="top">
+  <h1><span class="rise">Don’t send it</span> <span class="rise">on a</span> <span id="word">hunch</span></h1>
+  <div class="lead">
+    <p>AI mixes up numbers, names and dates, and sounds sure about all of it. Paste what it wrote, add the document it came from, and see which sentences hold.</p>
+    <div class="go"><a class="btn big" href="#check">Check a text</a><button type="button" class="btn big plain" id="demo">See it on an example</button></div>
+  </div>
+</section>
+
+<section id="check" aria-labelledby="verdict">
+  <div class="top">
+    <h2 id="verdict" tabindex="-1">Paste the text. Add the source.</h2>
+    <p id="tally" role="status"></p>
+    <div id="tools" hidden><button type="button" class="btn" id="fix-all">Fix all</button><button type="button" class="btn plain" id="copy">Copy text</button><button type="button" class="btn plain" id="cite">Copy with sources</button><button type="button" class="btn quiet" id="undo" hidden>Undo</button><button type="button" class="btn quiet" id="reset">Start again</button></div>
+  </div>
+  <div id="panes">
+    <div class="pane" id="said">
+      <div class="head"><h3>What the AI wrote</h3><button type="button" class="btn quiet" id="open">Open a file</button><button type="button" class="btn quiet" id="edit" hidden>Edit all</button></div>
+      <textarea id="ai" aria-label="What the AI wrote" placeholder="Paste the summary, email or answer here, or drop a file." spellcheck="false"></textarea>
+      <div id="marked" class="text" hidden></div>
+      <div id="fix" role="region" aria-label="This sentence" hidden></div>
+    </div>
+    <div class="pane" id="source">
+      <div class="head"><h3>The source</h3><button type="button" class="btn quiet" id="add">Add a file</button><input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.csv,.html,.htm,.json,text/*" hidden></div>
+      <textarea id="src" aria-label="The source" placeholder="Drop a PDF, Word or text file here, or paste the text the AI worked from." spellcheck="false"></textarea>
+      <div id="lines" class="text" hidden></div>
+    </div>
+    <canvas id="cords" aria-hidden="true"></canvas>
+  </div>
+  <div class="under">
+    <p class="examples"><span>No text at hand? Use an example:</span> <span id="examples"></span></p>
+    <label class="second"><input type="checkbox" role="switch" id="second"><span><b>Second reader</b> <span id="second-note">A small AI on your device reads both texts for flipped meanings. 57 MB, once.</span></span></label>
+  </div>
+</section>
+
+<section id="catches" aria-labelledby="catches-h">
+  <h2 id="catches-h">What it catches</h2>
+  <p class="sub">All of these were checked just now, in your browser, by the same code as the tool above.</p>
+  <ul id="kinds"></ul>
+</section>
+
+<section id="proof" aria-labelledby="proof-h">
+  <h2 id="proof-h">How good is it?</h2>
+  <div class="two">
+    <p class="sub">We gave it <span id="n-all"></span> sentences from real AI summaries: correct ones, correct ones with a mistake planted in them, and real mistakes. People had marked the correct ones and the real mistakes. None of them were used to build it.</p>
+    <p class="sub">It also stops at sentences that are fine: about <strong id="n-alarm"></strong>, mostly loose rewording. Read what it flags, and don’t take silence as proof.</p>
+  </div>
+  <p id="key"><span><span class="cord"><i></i></span> The instant check</span> <span><span class="cord two-up"><i></i></span> With the second reader</span></p>
+  <dl id="bars"></dl>
+  <p class="small">Sentences and human marks: <a href="https://github.com/ParticleMedia/RAGTruth" rel="noreferrer">RAGTruth</a>, test set, news summaries by six AI models. The last two rows are real mistakes those models made, as marked by people. The test ships with the project, so you can run it yourself.</p>
+</section>
+
+<section id="private" aria-labelledby="private-h">
+  <h2 id="private-h">Your files stay with you</h2>
+  <p>The checking happens on your own device. There is no account, no upload and no server to send anything to. Switch off your Wi-Fi and check a text: it still works.</p>
+  <p class="count"><strong id="calls">0</strong> <span>requests to other servers since you opened this page</span></p>
+</section>
+
+<section id="end">
+  <h2>Checked. Now send it.</h2>
+  <a class="btn big" href="#check">Check a text</a>
+  <span id="tick" aria-hidden="true"></span>
+</section>
+</main>
+
+<footer><p>Hunch works best on English text, and it can miss things. The last read is yours.</p></footer>
+<canvas id="rope-front" class="rope" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+</body>
+</html>

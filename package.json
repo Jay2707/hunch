@@ -1,0 +1,12 @@
+{
+  "name": "hunch",
+  "version": "3.0.0",
+  "description": "Checks what an AI wrote against the document it came from, on your own device.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "score": "node test/score.mjs"
+  }
+}
