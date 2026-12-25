@@ -32,7 +32,7 @@ Both sides take PDF, Word (.docx), web and text files, or pasted text. For each 
 
 ## Put it online
 
-It is a folder of plain files with no server code, so any static host works. With GitHub Pages: make a repository, upload everything in this folder, then switch on Pages under Settings. No file is over 25 MB, so you can upload them in the browser. After that, open `index.html` and put your own address in front of `docs/card.jpg`, so a shared link shows the picture.
+It is a folder of plain files with no server code, so any static host works. With GitHub Pages: under Settings, Pages, set Source to GitHub Actions. The **Publish site** workflow then tests the site and puts it online on every push. After that, open `index.html` and put your own address in front of `docs/card.jpg`, so a shared link shows the picture.
 
 If your host lets you set headers, send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. The second reader is then about a third faster, because it may use several cores. It works without them too.
 
